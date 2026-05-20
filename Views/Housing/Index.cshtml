@@ -1,0 +1,152 @@
+@{
+    ViewData["Title"] = "Data Perumahan";
+}
+<style>
+    .housing-page {
+        max-width: 760px;
+        margin: 0 auto;
+        display: grid;
+        gap: 24px;
+    }
+    .housing-card {
+        background: #ffffff;
+        border-radius: 22px;
+        border: 1px solid rgba(22, 163, 74, 0.16);
+        padding: 28px;
+        box-shadow: 0 20px 36px rgba(22, 163, 74, 0.08);
+    }
+    .housing-card h2 {
+        margin-top: 0;
+        color: #14532d;
+    }
+    .housing-card label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #134e4a;
+    }
+    .housing-card input[type=file] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1fae5;
+        border-radius: 14px;
+        background: #f0fdf4;
+    }
+    .housing-card button {
+        border: none;
+        border-radius: 14px;
+        background: #22c55e;
+        color: #ffffff;
+        padding: 12px 20px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .housing-card .message {
+        margin-bottom: 16px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #d9f99d;
+        color: #14532d;
+    }
+    .housing-card .error {
+        margin-bottom: 16px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .logo-preview img {
+        max-width: 220px;
+        max-height: 120px;
+        border-radius: 18px;
+        border: 1px solid rgba(22, 163, 74, 0.2);
+        object-fit: contain;
+    }
+</style>
+<div class="housing-page">
+    <section class="housing-card">
+        <h2>Data Perumahan</h2>
+        <p>Unggah logo perumahan dan isi nama serta alamat perumahan untuk ditampilkan di web.</p>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="message">@TempData["Message"]</div>
+        }
+        @if (ViewBag.Message != null)
+        {
+            <div class="message">@ViewBag.Message</div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+
+        <form asp-action="SaveInfo" method="post" style="display:grid; gap:18px;">
+            <div>
+                <label for="communityName">Nama Perumahan</label>
+                <input type="text" id="communityName" name="communityName" value="@ViewBag.CommunityName" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <div>
+                <label for="street">Jalan/Gedung</label>
+                <input type="text" id="street" name="street" value="@ViewBag.AddressStreet" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <div>
+                <label for="kelurahan">Kelurahan</label>
+                <input type="text" id="kelurahan" name="kelurahan" value="@ViewBag.AddressKelurahan" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <div>
+                <label for="kecamatan">Kecamatan</label>
+                <input type="text" id="kecamatan" name="kecamatan" value="@ViewBag.AddressKecamatan" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <div>
+                <label for="city">Kota/Kabupaten</label>
+                <input type="text" id="city" name="city" value="@ViewBag.AddressCity" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <div>
+                <label for="province">Provinsi</label>
+                <input type="text" id="province" name="province" value="@ViewBag.AddressProvince" style="width:100%; padding:12px; border:1px solid #d1fae5; border-radius:14px; background:#f0fdf4;" />
+            </div>
+            <button type="submit">Simpan Data Perumahan</button>
+        </form>
+    </section>
+
+    <section class="housing-card">
+        <h2>Unggah Logo Perumahan</h2>
+        <form asp-action="UploadLogo" method="post" enctype="multipart/form-data" style="display:grid; gap:18px;">
+            <div>
+                <label for="logoFile">Pilih file logo</label>
+                <input type="file" id="logoFile" name="logoFile" accept="image/png,image/jpeg" />
+            </div>
+            <button type="submit">Unggah Logo</button>
+        </form>
+    </section>
+
+    <section class="housing-card logo-preview">
+        <h2>Preview Data Perumahan</h2>
+        @if (!string.IsNullOrEmpty((string)ViewBag.CommunityName))
+        {
+            <div style="margin-bottom: 16px; font-weight: 700; color: #14532d;">@ViewBag.CommunityName</div>
+            <div style="line-height: 1.6; color: #334155;">
+                <div>Jalan/Gedung: @ViewBag.AddressStreet</div>
+                <div>Kelurahan: @ViewBag.AddressKelurahan</div>
+                <div>Kecamatan: @ViewBag.AddressKecamatan</div>
+                <div>Kota/Kabupaten: @ViewBag.AddressCity</div>
+                <div>Provinsi: @ViewBag.AddressProvince</div>
+            </div>
+        }
+        else
+        {
+            <p>Belum ada data perumahan yang disimpan.</p>
+        }
+        <div style="margin-top: 20px;">
+            @if (!string.IsNullOrEmpty((string)ViewBag.LogoPath))
+            {
+                <img src="@ViewBag.LogoPath" alt="Logo Perumahan" />
+            }
+            else
+            {
+                <p>Belum ada logo perumahan yang diunggah.</p>
+            }
+        </div>
+    </section>
+</div>

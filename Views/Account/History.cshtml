@@ -1,0 +1,49 @@
+@model IEnumerable<IPLManagementCore.Models.Payment>
+@{
+    ViewData["Title"] = "Riwayat Pembayaran";
+}
+<h1>Riwayat Pembayaran</h1>
+@if (ViewBag.Error != null)
+{
+    <div style="margin-bottom: 16px; color: #b91c1c;">@ViewBag.Error</div>
+}
+@if (Model != null && Model.Any())
+{
+    <div style="margin-bottom: 18px; color: #475569;">@ViewBag.Resident?.Name (@ViewBag.Resident?.Block)</div>
+    <table style="width:100%; border-collapse: collapse; border: 1px solid #d1d5db;">
+        <thead style="background: #f8fafc; color: #0f172a;">
+            <tr>
+                <th style="padding: 12px; text-align:left;">#</th>
+                <th style="padding: 12px; text-align:left;">Tanggal</th>
+                <th style="padding: 12px; text-align:left;">Jumlah</th>
+                <th style="padding: 12px; text-align:left;">Status</th>
+                <th style="padding: 12px; text-align:left;">Bukti</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var payment in Model)
+            {
+                <tr>
+                    <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.Id</td>
+                    <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.PaymentDate.ToString("yyyy-MM-dd")</td>
+                    <td style="padding: 12px; border-top: 1px solid #e2e8f0;">Rp @String.Format("{0:N0}", payment.TotalAmount)</td>
+                    <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.Status</td>
+                    <td style="padding: 12px; border-top: 1px solid #e2e8f0;">
+                        @if (!string.IsNullOrEmpty(payment.ProofFile))
+                        {
+                            <a href="@payment.ProofFile" target="_blank">Lihat</a>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div>Tidak ada riwayat pembayaran.</div>
+}

@@ -1,0 +1,32 @@
+@model IPLManagementCore.Models.Payment
+@{
+    ViewData["Title"] = "Upload Bukti Pembayaran";
+}
+<h1>Upload Bukti Pembayaran</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" style="display: grid; gap: 18px; max-width: 640px;">
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Warga</label>
+        <select name="residentId" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;">
+            @foreach (var resident in ViewBag.Residents)
+            {
+                <option value="@resident.Id">@resident.Name - @resident.Block</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Diskon</label>
+        <input type="number" step="0.01" name="discount" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Dispensasi</label>
+        <input type="number" step="0.01" name="dispensation" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Bukti File</label>
+        <input type="file" name="proofFile" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button type="submit" style="padding: 12px 24px; border:none; border-radius:12px; background:#2563eb; color:#fff; font-weight:600;">Kirim</button>
+        <a href="/Payment/Index" style="padding: 12px 24px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:#e2e8f0; color:#0f172a;">Batal</a>
+    </div>
+</form>

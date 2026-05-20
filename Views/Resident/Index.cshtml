@@ -1,0 +1,43 @@
+@model IEnumerable<IPLManagementCore.Models.Resident>
+@{
+    ViewData["Title"] = "Data Warga";
+}
+<h1>Data Warga</h1>
+<div style="margin-bottom: 16px;"><a href="/Resident/Create" class="button-secondary">Tambah Warga</a></div>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #d1d5db;">
+    <thead style="background: #f8fafc; color: #0f172a;">
+        <tr>
+            <th style="padding: 12px; text-align:left;">#</th>
+            <th style="padding: 12px; text-align:left;">Nama</th>
+            <th style="padding: 12px; text-align:left;">Blok</th>
+            <th style="padding: 12px; text-align:left;">HP</th>
+            <th style="padding: 12px; text-align:left;">Email</th>
+            <th style="padding: 12px; text-align:left;">Masuk</th>
+            <th style="padding: 12px; text-align:left;">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var resident in Model)
+        {
+            <tr>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.Id</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.Name</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.Block</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.Phone</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.Email</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@resident.MoveInDate.ToShortDateString()</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0; white-space: nowrap;">
+                    <a href="/Resident/Edit/@resident.Id" title="Edit" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:12px; background:#22c55e; color:#fff; text-decoration:none; margin-right:6px;">
+                        ✏️
+                    </a>
+                    <form asp-action="Delete" method="post" style="display:inline; margin:0;">
+                        <input type="hidden" name="id" value="@resident.Id" />
+                        <button type="submit" title="Hapus" onclick="return confirm('Hapus data warga ini?');" style="width:36px; height:36px; padding:0; border:none; border-radius:12px; background:#ef4444; color:#fff; cursor:pointer;">
+                            🗑️
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

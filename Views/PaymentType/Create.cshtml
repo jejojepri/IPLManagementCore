@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Tambah Jenis Pembayaran";
+}
+<h1>Tambah Jenis Pembayaran</h1>
+@if (ViewBag.Error != null)
+{
+    <div style="margin-bottom: 16px; color: #b91c1c;">@ViewBag.Error</div>
+}
+<form asp-action="Create" method="post" style="display: grid; gap: 18px; max-width: 620px;">
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Nama Jenis Pembayaran</label>
+        <input type="text" name="name" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Tipe</label>
+        <select name="isMonthly" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;">
+            <option value="true">Bulanan</option>
+            <option value="false">Sekali</option>
+        </select>
+    </div>
+    <div style="display:flex; gap: 12px; flex-wrap: wrap;">
+        <button type="submit" style="padding:12px 24px; border:none; border-radius:12px; background:#2563eb; color:#fff; font-weight:600;">Simpan</button>
+        <a href="/PaymentType/Index" style="padding:12px 24px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:#e2e8f0; color:#0f172a;">Batal</a>
+    </div>
+</form>

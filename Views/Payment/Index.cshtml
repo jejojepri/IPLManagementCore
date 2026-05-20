@@ -1,0 +1,36 @@
+@model IEnumerable<IPLManagementCore.Models.Payment>
+@{
+    ViewData["Title"] = "Data Pembayaran";
+}
+<h1>Data Pembayaran</h1>
+<div style="margin-bottom: 16px;"><a href="/Payment/Create" class="button-secondary">Upload Bukti Pembayaran</a></div>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #d1d5db;">
+    <thead style="background: #f8fafc; color: #0f172a;">
+        <tr>
+            <th style="padding: 12px; text-align:left;">#</th>
+            <th style="padding: 12px; text-align:left;">Warga</th>
+            <th style="padding: 12px; text-align:left;">Jumlah</th>
+            <th style="padding: 12px; text-align:left;">Status</th>
+            <th style="padding: 12px; text-align:left;">Tanggal</th>
+            <th style="padding: 12px; text-align:left;">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var payment in Model)
+        {
+            <tr>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.Id</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.Resident?.Name</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">Rp @payment.TotalAmount</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.Status</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@payment.PaymentDate.ToString("yyyy-MM-dd")</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">
+                    @if (payment.Status != "Approved")
+                    {
+                        <a href="/Payment/Approve/@payment.Id" style="color:#2563eb;">Approve</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

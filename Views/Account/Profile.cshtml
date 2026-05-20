@@ -1,0 +1,38 @@
+@model IPLManagementCore.Models.User
+@{
+    ViewData["Title"] = "Profil Saya";
+}
+<h1>Profil Saya</h1>
+@if (ViewBag.Message != null)
+{
+    <div style="margin-bottom:16px; padding:12px 16px; border-radius:12px; background:#d1fae5; color:#065f46;">@ViewBag.Message</div>
+}
+<form asp-action="Profile" method="post" style="display:grid; gap:18px; max-width:640px;">
+    <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Username</label>
+        <input type="text" value="@Model.Username" disabled style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:12px; background:#f8fafc;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Email</label>
+        <input type="email" name="email" value="@Model.Email" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Telepon</label>
+        <input type="tel" name="phone" value="@Model.Phone" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:12px;" />
+    </div>
+    @if (ViewBag.Resident != null)
+    {
+        <div>
+            <label style="display:block; font-weight:600; margin-bottom:6px;">Blok</label>
+            <input type="text" name="block" value="@ViewBag.Resident.Block" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:12px;" />
+        </div>
+        <div>
+            <label style="display:block; font-weight:600; margin-bottom:6px;">Tanggal Masuk</label>
+            <input type="date" name="moveInDate" value="@ViewBag.Resident.MoveInDate.ToString("yyyy-MM-dd")" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:12px;" />
+        </div>
+    }
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="submit" style="padding:12px 24px; border:none; border-radius:12px; background:#2563eb; color:#fff; font-weight:600;">Perbarui Profil</button>
+        <a href="/Dashboard/Index" style="padding:12px 24px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:#e2e8f0; color:#0f172a;">Kembali</a>
+    </div>
+</form>

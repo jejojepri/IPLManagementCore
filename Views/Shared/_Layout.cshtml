@@ -1,0 +1,295 @@
+@using Microsoft.AspNetCore.Http
+@inject IPLManagementCore.Data.AppDbContext _db
+@{
+    var signedUser = Context.Session.GetString("SignedUser");
+    var signedUserRole = Context.Session.GetString("SignedUserRole");
+    var logoPath = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityLogoPath")?.Value;
+    var communityName = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityName")?.Value ?? string.Empty;
+    var street = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityAddressStreet")?.Value ?? string.Empty;
+    var kelurahan = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityAddressKelurahan")?.Value ?? string.Empty;
+    var kecamatan = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityAddressKecamatan")?.Value ?? string.Empty;
+    var city = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityAddressCity")?.Value ?? string.Empty;
+    var province = _db.Settings.FirstOrDefault(s => s.KeyName == "CommunityAddressProvince")?.Value ?? string.Empty;
+    var addressParts = new[] { street, kelurahan, kecamatan, city, province }.Where(p => !string.IsNullOrWhiteSpace(p));
+    var communityAddress = string.Join(", ", addressParts);
+}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - IPL Management</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --primary: #16a34a;
+            --text: #0f172a;
+            --muted: #4b5563;
+            --border: rgba(22, 163, 74, 0.16);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        a { color: inherit; text-decoration: none; }
+        .app-shell {
+            display: grid;
+            grid-template-columns: 460px 1fr;
+            min-height: 100vh;
+        }
+        .sidebar {
+            background: linear-gradient(180deg, #15803d, #22c55e);
+            color: #ffffff;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .brand span { color: #d9f99d; }
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+        }
+        .nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            color: #ffffff;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .nav-list a.big {
+            font-size: 1.05rem;
+            padding: 14px 18px;
+        }
+        .nav-list a.big span {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+        .nav-list a:hover,
+        .nav-list a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(2px);
+        }
+        .mobile-menu-button {
+            display: none;
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+        }
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 4;
+        }
+        .nav-list {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 20px 28px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar .profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text);
+        }
+        .topbar .profile span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dcfce7;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: #14532d;
+        }
+        .content-wrapper {
+            background: var(--bg);
+            padding: 20px 28px 40px;
+        }
+        .main-content {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            padding: 28px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+        }
+        .hero-title { margin-top: 0; }
+        .button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.2rem;
+            border-radius: 14px;
+            background: #dcfce7;
+            color: #14532d;
+            font-weight: 600;
+        }
+        @@media(max-width: 900px) {
+            .app-shell { grid-template-columns: 1fr; }
+            .sidebar { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; z-index: 5; }
+            .mobile-menu-button { display: inline-flex; }
+            .nav-list {
+                max-height: 0;
+                opacity: 0;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+            .sidebar.open .nav-list {
+                max-height: 1000px;
+                opacity: 1;
+            }
+            .sidebar.open + .mobile-overlay {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-list a { width: 100%; }
+            .sidebar-footer { margin-top: 0; }
+            .topbar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+                @if (!string.IsNullOrEmpty(logoPath))
+                {
+                    <img src="@logoPath" alt="Logo Perumahan" style="width:220px; height:220px; border-radius: 18px; object-fit: contain; background: rgba(255,255,255,0.12); padding: 12px;" />
+                }
+                @if (!string.IsNullOrEmpty(communityName))
+                {
+                    <div style="text-align:center; font-size:1.1rem; font-weight:700;">@communityName</div>
+                }
+                @if (!string.IsNullOrEmpty(communityAddress))
+                {
+                    <div style="text-align:center; font-size:0.9rem; color: rgba(255,255,255,0.9); max-width:220px;">@communityAddress</div>
+                }
+                <div style="margin-top:6px; font-size:1.25rem; font-weight:800; color: rgba(255,255,255,0.95)">IPL Management</div>
+            </div>
+            <button id="mobileMenuToggle" class="mobile-menu-button" type="button">☰ Menu</button>
+            <nav>
+                <ul class="nav-list">
+                    <li><a class="big" href="/Dashboard/Index"><span>🏠</span>Dashboard</a></li>
+                    @if (!string.IsNullOrEmpty(signedUser))
+                    {
+                        <li><a class="big" href="/Resident/Index"><span>👥</span>Data Warga</a></li>
+                        <li><a class="big" href="/Housing/Index"><span>🏡</span>Data Perumahan</a></li>
+                        <li><a class="big" href="/Payment/Index"><span>💵</span>Data Pembayaran</a></li>
+                        <li><a class="big" href="/Report/Index"><span>📊</span>Laporan</a></li>
+                        <li><a class="big" href="/Account/Profile"><span>👤</span>Profil Saya</a></li>
+                        <li><a class="big" href="/Account/History"><span>🧾</span>Riwayat Pembayaran</a></li>
+                        @if (signedUserRole == "Admin" || signedUserRole == "Supervisor")
+                        {
+                            <li><a class="big" href="/PaymentType/Index"><span>🧾</span>Master Jenis Pembayaran</a></li>
+                            <li><a class="big" href="/Resident/Create"><span>➕</span>Tambah Warga</a></li>
+                        }
+                        <li><a class="big" href="/Account/Logout"><span>🔓</span>Logout</a></li>
+                    }
+                    else
+                    {
+                        <li><a class="big" href="/Account/Login"><span>🔐</span>Login</a></li>
+                    }
+                </ul>
+            </nav>
+            <div class="mobile-overlay"></div>
+            <div class="sidebar-footer">
+                @if (!string.IsNullOrEmpty(signedUser))
+                {
+                    <div><strong>@signedUser</strong></div>
+                    <div>@signedUserRole</div>
+                }
+            </div>
+        </aside>
+        <div class="content-wrapper">
+            <div class="topbar">
+                <div>
+                    <h2>@ViewData["Title"]</h2>
+                </div>
+                <div class="profile">
+                    @if (!string.IsNullOrEmpty(signedUser))
+                    {
+                        <span>@signedUser (@signedUserRole)</span>
+                    }
+                    else
+                    {
+                        <a class="button-secondary" href="/Account/Login">Login</a>
+                    }
+                </div>
+            </div>
+            <main class="main-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var toggle = document.getElementById('mobileMenuToggle');
+            var sidebar = document.querySelector('.sidebar');
+            var overlay = document.querySelector('.mobile-overlay');
+            var navLinks = document.querySelectorAll('.nav-list a');
+            if (!toggle || !sidebar) return;
+
+            toggle.addEventListener('click', function () {
+                sidebar.classList.toggle('open');
+            });
+
+            if (overlay) {
+                overlay.addEventListener('click', function () {
+                    sidebar.classList.remove('open');
+                });
+            }
+
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function () {
+                    if (sidebar.classList.contains('open')) {
+                        sidebar.classList.remove('open');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

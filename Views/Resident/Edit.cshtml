@@ -1,0 +1,32 @@
+@model IPLManagementCore.Models.Resident
+@{
+    ViewData["Title"] = "Edit Warga";
+}
+<h1>Edit Warga</h1>
+<form asp-action="Edit" method="post" style="display: grid; gap: 18px; max-width: 640px;">
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Nama</label>
+        <input asp-for="Name" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Blok</label>
+        <input asp-for="Block" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Bulan & Tanggal Masuk</label>
+        <input type="date" asp-for="MoveInDate" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Nomor HP</label>
+        <input asp-for="Phone" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div>
+        <label style="display:block; font-weight: 600; margin-bottom: 6px;">Email</label>
+        <input asp-for="Email" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius: 12px;" />
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button type="submit" style="padding: 12px 24px; border:none; border-radius:12px; background:#22c55e; color:#fff; font-weight:600;">Simpan Perubahan</button>
+        <a href="/Resident/Index" style="padding: 12px 24px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:#e2e8f0; color:#0f172a;">Batal</a>
+    </div>
+</form>

@@ -1,0 +1,25 @@
+@model IEnumerable<IPLManagementCore.Models.PaymentType>
+@{
+    ViewData["Title"] = "Master Jenis Pembayaran";
+}
+<h1>Master Jenis Pembayaran</h1>
+<div style="margin-bottom: 18px;"><a href="/PaymentType/Create" class="button-secondary">Tambah Jenis Pembayaran</a></div>
+<table style="width:100%; border-collapse: collapse; border: 1px solid #d1d5db;">
+    <thead style="background: #f8fafc; color: #0f172a;">
+        <tr>
+            <th style="padding: 12px; text-align:left;">#</th>
+            <th style="padding: 12px; text-align:left;">Nama</th>
+            <th style="padding: 12px; text-align:left;">Jenis</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var type in Model)
+        {
+            <tr>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@type.Id</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@type.Name</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@(type.IsMonthly ? "Bulanan" : "Sekali")</td>
+            </tr>
+        }
+    </tbody>
+</table>

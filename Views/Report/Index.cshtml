@@ -1,0 +1,22 @@
+@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Laporan";
+}
+<h1>Laporan</h1>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #d1d5db;">
+    <thead style="background: #f8fafc; color: #0f172a;">
+        <tr>
+            <th style="padding: 12px; text-align:left;">Penghuni</th>
+            <th style="padding: 12px; text-align:left;">Total Approved</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">@item.ResidentName</td>
+                <td style="padding: 12px; border-top: 1px solid #e2e8f0;">Rp @item.Total</td>
+            </tr>
+        }
+    </tbody>
+</table>
